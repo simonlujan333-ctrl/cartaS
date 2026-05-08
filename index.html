@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta para Sofía ❤️</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg, #ffb6c1, #ff6b81);
+      overflow:hidden;
+    }
+
+    .container{
+      position:relative;
+      width:350px;
+      height:250px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    /* SOBRE */
+    .envelope{
+      position:relative;
+      width:320px;
+      height:200px;
+      background:#ff4d6d;
+      border-radius:10px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      overflow:hidden;
+    }
+
+    .envelope::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      clip-path: polygon(0 0, 50% 55%, 100% 0);
+      background:#ff758f;
+    }
+
+    .heart-btn{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%);
+      width:70px;
+      height:70px;
+      background:#fff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      border-radius:50%;
+      cursor:pointer;
+      z-index:10;
+      transition:0.3s;
+      animation:pulse 1.5s infinite;
+    }
+
+    .heart-btn:hover{
+      transform:translate(-50%, -50%) scale(1.1);
+    }
+
+    .heart{
+      color:#ff2e63;
+      font-size:35px;
+    }
+
+    @keyframes pulse{
+      0%{transform:translate(-50%, -50%) scale(1);}
+      50%{transform:translate(-50%, -50%) scale(1.08);}
+      100%{transform:translate(-50%, -50%) scale(1);}
+    }
+
+    /* CARTA */
+    .letter{
+      position:absolute;
+      width:320px;
+      min-height:420px;
+      background:white;
+      border-radius:15px;
+      padding:35px;
+      text-align:center;
+      box-shadow:0 15px 40px rgba(0,0,0,0.25);
+      opacity:0;
+      transform:translateY(100px) scale(0.8);
+      transition:1s;
+      color:#444;
+      overflow:hidden;
+    }
+
+    .letter.show{
+      opacity:1;
+      transform:translateY(0) scale(1);
+    }
+
+    .letter h1{
+      color:#ff2e63;
+      margin-bottom:20px;
+      font-size:32px;
+    }
+
+    .letter p{
+      font-size:18px;
+      line-height:1.8;
+    }
+
+    .signature{
+      margin-top:30px;
+      font-size:22px;
+      color:#ff2e63;
+      font-weight:bold;
+    }
+
+    .hearts{
+      position:absolute;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      overflow:hidden;
+      pointer-events:none;
+    }
+
+    .hearts span{
+      position:absolute;
+      color:rgba(255,0,90,0.3);
+      font-size:25px;
+      animation:float 6s linear infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh) scale(0);
+      }
+      100%{
+        transform:translateY(-120vh) scale(1.5);
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- SOBRE -->
+    <div class="envelope" id="envelope"></div>
+
+    <!-- BOTON -->
+    <div class="heart-btn" onclick="openLetter()">
+      <div class="heart">❤</div>
+    </div>
+
+    <!-- CARTA -->
+    <div class="letter" id="letter">
+      <div class="hearts">
+        <span style="left:10%; animation-delay:0s;">❤</span>
+        <span style="left:30%; animation-delay:2s;">❤</span>
+        <span style="left:50%; animation-delay:4s;">❤</span>
+        <span style="left:70%; animation-delay:1s;">❤</span>
+        <span style="left:90%; animation-delay:3s;">❤</span>
+      </div>
+
+      <h1>Para Sofía ❤️</h1>
+
+      <p>
+        Sofía,  
+        <br><br>
+        quizá las palabras no sean suficientes para explicar todo lo que haces sentir en mi corazón,
+        pero quiero que sepas que desde que llegaste a mi vida todo se siente más bonito.
+        <br><br>
+        Tu sonrisa tiene la magia de alegrar mis días y tu presencia se convirtió en mi lugar favorito.
+        <br><br>
+        Gracias por existir y por hacer que mi mundo tenga más luz.
+      </p>
+
+      <div class="signature">
+        Con mucho amor 💌
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function openLetter(){
+      document.getElementById("letter").classList.add("show");
+      document.querySelector(".envelope").style.opacity = "0";
+      document.querySelector(".heart-btn").style.opacity = "0";
+    }
+  </script>
+
+</body>
+</html>
